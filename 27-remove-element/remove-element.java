@@ -1,30 +1,17 @@
 class Solution {
     public int removeElement(int[] nums, int val) {
-        int i=0,j=1,count=0,k=0;
-        for(;i<nums.length;i++)
+        int i=0;
+
+        for(int j=0;j<nums.length;j++)
         {
-            if(nums[i]==val) count++;
-        }
-        i=0;
-        for(;j<nums.length;)
-        {
-            
-            if(nums[i]==val && nums[i]!=nums[j])
+            if(nums[j]!=val) 
             {
-                int copy=nums[i];
                 nums[i]=nums[j];
-                nums[j]=copy;
                 i++;
-                j++;
             }
-            else if (nums[i]==val && nums[i]==nums[j]) j++;
-            else 
-            {
-                i++;
-                j++;
-            }
-            
+
+
         }
-        return nums.length-count;
+        return i;
     }
 }
